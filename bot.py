@@ -404,8 +404,12 @@ async def main():
     webhook.setup(app, path="/webhook")
 
     @app.get("/")
-    async def health_check():
-        return {"status": "ok"}
+async def health_check():
+    return {"status": "ok"}
+
+    @app.get("/ping")
+async def ping():
+    return "OK"
 
     config = uvicorn.Config(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))
     server = uvicorn.Server(config)
