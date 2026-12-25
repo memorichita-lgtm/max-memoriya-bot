@@ -343,10 +343,10 @@ async def show_teacher(event: MessageCallback):
     builder.row(CallbackButton(text="⬅️ К педагогам", payload="menu_teachers"))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     
-    attachments = []
-    if "photo" in teacher:
-        attachments.append({"type": "image", "payload": {"url": teacher["photo"]}})
-    attachments.append(builder.as_markup())
+   attachments = []
+if "photo" in teacher:
+    attachments.append(InputMedia(url=teacher["photo"]))
+attachments.append(builder.as_markup())
     
     await event.message.answer(
         text=teacher["text"],
