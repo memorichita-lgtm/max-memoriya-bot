@@ -5,6 +5,7 @@ from maxapi.types import MessageCreated, MessageCallback, Command, BotStarted
 from maxapi.types.attachments.buttons import CallbackButton
 from maxapi.utils.inline_keyboard import InlineKeyboardBuilder
 from maxapi.enums.parse_mode import ParseMode
+from maxapi.types import InputMedia
 
 # ========== НАСТРОЙКА ==========
 bot = Bot(token=os.environ.get("MAX_BOT_TOKEN"))
@@ -156,7 +157,7 @@ teachers = {
             "🎓 Образование: школа с золотой медалью, два высших образования с красным дипломом (Читинская медакадемия и АБиУС, педагог дополнительного образования).\n\n"
             "💼 Опыт: в центре с 2015 года, более 1000 выпускников.\n\n"
             "📚 Ведёт: «Обучение чтению», «Отличник», «Грамотность».\n\n"
-            "❤️ Принцип: «Уважительное отношение к ребёнку — ключ к его будущим успехам»."
+            "❤️ Принцип: «Уважительное отношение к ребёнку — ключ к его будущим успехам».\n"
             "🌐 <a href=\"https://zabmemory.ru/nashi-pedagogi\">Подробнее о педагоге</a>"
         ),
     },
@@ -343,10 +344,10 @@ async def show_teacher(event: MessageCallback):
     builder.row(CallbackButton(text="⬅️ К педагогам", payload="menu_teachers"))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     
-   attachments = []
-if "photo" in teacher:
-    attachments.append(InputMedia(url=teacher["photo"]))
-attachments.append(builder.as_markup())
+    attachments = []
+    if "photo" in teacher:
+        attachments.append(InputMedia(url=teacher["photo"]))
+    attachments.append(builder.as_markup())
     
     await event.message.answer(
         text=teacher["text"],
