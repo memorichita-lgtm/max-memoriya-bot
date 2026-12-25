@@ -1,11 +1,13 @@
 import asyncio
 import os
+import uvicorn
+from fastapi import FastAPI
 from maxapi import Bot, Dispatcher, F
-from maxapi.types import MessageCreated, MessageCallback, Command, BotStarted
-from maxapi.types.attachments.buttons import CallbackButton
+from maxapi.types import MessageCreated, MessageCallback, Command, BotStarted, InputMedia
+from maxapi.types.attachments.buttons import CallbackButton, LinkButton
 from maxapi.utils.inline_keyboard import InlineKeyboardBuilder
 from maxapi.enums.parse_mode import ParseMode
-from maxapi.types import InputMedia
+from maxapi.webhook.fastapi import FastAPIMaxWebhook
 
 # ========== НАСТРОЙКА ==========
 bot = Bot(token=os.environ.get("MAX_BOT_TOKEN"))
@@ -150,15 +152,15 @@ courses = {
 teachers = {
     "teacher_karymova": {
         "title": "👩‍🏫 Карымова Анастасия Олеговна",
-        "photo": "https://zabmemory.ru/d/photo_5867360763465371629_w.jpg",
+        "photo": "https://zabmemory.ru",
         "text": (
             "👩‍🏫 <b>Карымова Анастасия Олеговна</b>\n\n"
             "<b>Ведущий методист центра</b>\n\n"
             "🎓 Образование: школа с золотой медалью, два высших образования с красным дипломом (Читинская медакадемия и АБиУС, педагог дополнительного образования).\n\n"
             "💼 Опыт: в центре с 2015 года, более 1000 выпускников.\n\n"
             "📚 Ведёт: «Обучение чтению», «Отличник», «Грамотность».\n\n"
-            "❤️ Принцип: «Уважительное отношение к ребёнку — ключ к его будущим успехам».\n"
-            "🌐 <a href=\"https://zabmemory.ru/nashi-pedagogi\">Подробнее о педагоге</a>"
+            "❤️ Принцип: «Уважительное отношение к ребёнку — ключ к его будущим успехам».\n\n"
+            "🌐 <a href=\"https://zabmemory.ru\">Подробнее о педагоге</a>"
         ),
     },
     "teacher_rupisova": {
@@ -168,8 +170,8 @@ teachers = {
             "<b>Педагог-психолог</b>\n\n"
             "🎓 Образование: школа с золотой медалью, учится на психолого-педагогическом факультете ЗабГУ (идёт на красный диплом).\n\n"
             "📚 Ведёт: «Отличник», «Обучение чтению», «Чистописание».\n\n"
-            "❤️ Прекрасно ладит с детьми, умеет найти подход и грамотно донести материал."
-            "🌐 <a href=\"https://zabmemory.ru/nashi-pedagogi\">Подробнее о педагоге</a>"
+            "❤️ Прекрасно ладит с детьми, умеет найти подход и грамотно донести материал.\n\n"
+            "🌐 <a href=\"https://zabmemory.ru\">Подробнее о педагоге</a>"
         ),
     },
     "teacher_ovchinnikova": {
@@ -188,8 +190,8 @@ teachers = {
             "👩‍🏫 <b>Шеломихина Алена Дмитриевна</b>\n\n"
             "<b>Педагог центра</b>\n\n"
             "🎓 Образование: школа с золотой медалью, красный диплом Читинского педагогического колледжа.\n\n"
-            "❤️ Доброта, терпение, любовь к детям. Активный образ жизни, путешествия."
-            "🌐 <a href=\"https://zabmemory.ru/nashi-pedagogi\">Подробнее о педагоге</a>"
+            "❤️ Доброта, терпение, любовь к детям. Активный образ жизни, путешествия.\n\n"
+            "🌐 <a href=\"https://zabmemory.ru\">Подробнее о педагоге</a>"
         ),
     },
     "teacher_peshkova": {
@@ -198,8 +200,8 @@ teachers = {
             "👩‍🏫 <b>Пешкова Елизавета Денисовна</b>\n\n"
             "<b>Педагог центра</b>\n\n"
             "🎓 Образование: красный диплом Читинского педагогического колледжа.\n\n"
-            "❤️ Призвание — педагогика. Пример бабушки-педагога. «Высшая оценка для педагога — счастливые глаза ребёнка»."
-            "🌐 <a href=\"https://zabmemory.ru/nashi-pedagogi\">Подробнее о педагоге</a>"
+            "❤️ Призвание — педагогика. Пример бабушки-педагога. «Высшая оценка для педагога — счастливые глаза ребёнка».\n\n"
+            "🌐 <a href=\"https://zabmemory.ru\">Подробнее о педагоге</a>"
         ),
     },
 }
@@ -392,7 +394,7 @@ async def show_reviews(event: MessageCallback):
 async def show_contacts(event: MessageCallback):
     await event.answer()
     builder = InlineKeyboardBuilder()
-    builder.row(CallbackButton(text="💬 Написать в MAX", payload="open_max"))
+    builder.row(LinkButton(text="💬 Написать в MAX", url=MAX_LINK))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     await event.message.answer(
         text=(
@@ -409,10 +411,6 @@ async def show_contacts(event: MessageCallback):
     )
 
 # ========== ЗАПУСК ЧЕРЕЗ WEBHOOK (FastAPI) ==========
-import uvicorn
-from fastapi import FastAPI
-from maxapi.webhook.fastapi import FastAPIMaxWebhook
-
 async def main():
     webhook = FastAPIMaxWebhook(dp=dp, bot=bot)
     app = FastAPI(lifespan=webhook.lifespan)
