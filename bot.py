@@ -166,6 +166,7 @@ teachers = {
     },
     "teacher_rupisova": {
         "title": "👩‍🏫 Руписова Ольга Алексеевна",
+        "photo": "https://zabmemory.ru/d/photo_6016029793696026286_w.jpg",
         "text": (
             "👩‍🏫 <b>Руписова Ольга Алексеевна</b>\n\n"
             "<b>Педагог-психолог</b>\n\n"
@@ -177,6 +178,7 @@ teachers = {
     },
     "teacher_ovchinnikova": {
         "title": "👩‍🏫 Овчинникова Елена Леонидовна",
+        "photo": "https://zabmemory.ru/d/photo_6016236579191459400_w.jpg",
         "text": (
             "👩‍🏫 <b>Овчинникова Елена Леонидовна</b>\n\n"
             "<b>Логопед (ул. Бутина, 28)</b>\n\n"
@@ -187,6 +189,7 @@ teachers = {
     },
     "teacher_shelomikhina": {
         "title": "👩‍🏫 Шеломихина Алена Дмитриевна",
+        "photo": "https://zabmemory.ru/d/frejm_1_8_1.jpg",
         "text": (
             "👩‍🏫 <b>Шеломихина Алена Дмитриевна</b>\n\n"
             "<b>Педагог центра</b>\n\n"
@@ -197,6 +200,7 @@ teachers = {
     },
     "teacher_peshkova": {
         "title": "👩‍🏫 Пешкова Елизавета Денисовна",
+        "photo": "https://zabmemory.ru/d/frejm_112.webp",
         "text": (
             "👩‍🏫 <b>Пешкова Елизавета Денисовна</b>\n\n"
             "<b>Педагог центра</b>\n\n"
