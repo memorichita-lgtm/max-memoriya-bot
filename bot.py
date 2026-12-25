@@ -149,7 +149,7 @@ courses = {
 teachers = {
     "teacher_karymova": {
         "title": "👩‍🏫 Карымова Анастасия Олеговна",
-        #"photo": "https://zabmemory.ru/d/photo_5867360763465371629_w.jpg",
+        "photo": "https://zabmemory.ru/d/photo_5867360763465371629_w.jpg",
         "text": (
             "👩‍🏫 <b>Карымова Анастасия Олеговна</b>\n\n"
             "<b>Ведущий методист центра</b>\n\n"
