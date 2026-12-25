@@ -150,9 +150,9 @@ courses = {
 
 # ========== ДАННЫЕ: ПЕДАГОГИ ==========
 teachers = {
-    "teacher_karymova": {
+       "teacher_karymova": {
         "title": "👩‍🏫 Карымова Анастасия Олеговна",
-        "photo": "https://zabmemory.ru",
+        "photo": "https://zabmemory.ru/d/photo_5867360763465371629_w.jpg",
         "text": (
             "👩‍🏫 <b>Карымова Анастасия Олеговна</b>\n\n"
             "<b>Ведущий методист центра</b>\n\n"
@@ -345,16 +345,23 @@ async def show_teacher(event: MessageCallback):
     builder = InlineKeyboardBuilder()
     builder.row(CallbackButton(text="⬅️ К педагогам", payload="menu_teachers"))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
+    markup = builder.as_markup()
     
-    attachments = []
     if "photo" in teacher:
-        attachments.append(InputMedia(url=teacher["photo"]))
-    attachments.append(builder.as_markup())
-    
+        try:
+            await event.message.answer(
+                text=teacher["text"],
+                parse_mode=ParseMode.HTML,
+                attachments=[InputMedia(url=teacher["photo"]), markup]
+            )
+            return
+        except Exception as e:
+            print(f"Ошибка отправки фото: {e}")
+
     await event.message.answer(
         text=teacher["text"],
         parse_mode=ParseMode.HTML,
-        attachments=attachments
+        attachments=[markup]
     )
 
 @dp.message_callback(F.callback.payload == "menu_about")
