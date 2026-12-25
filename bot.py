@@ -1,9 +1,10 @@
 import asyncio
 import os
+import urllib.request
 import uvicorn
 from fastapi import FastAPI
 from maxapi import Bot, Dispatcher, F
-from maxapi.types import MessageCreated, MessageCallback, Command, BotStarted, InputMedia
+from maxapi.types import MessageCreated, MessageCallback, Command, BotStarted, InputMediaBuffer
 from maxapi.types.attachments.buttons import CallbackButton, LinkButton
 from maxapi.utils.inline_keyboard import InlineKeyboardBuilder
 from maxapi.enums.parse_mode import ParseMode
@@ -349,10 +350,15 @@ async def show_teacher(event: MessageCallback):
     
     if "photo" in teacher:
         try:
+            req = urllib.request.Request(teacher["photo"], headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=10) as response:
+                image_bytes = response.read()
+            
+            photo_attachment = InputMediaBuffer(buffer=image_bytes, filename="photo.jpg")
             await event.message.answer(
                 text=teacher["text"],
                 parse_mode=ParseMode.HTML,
-                attachments=[InputMedia(url=teacher["photo"]), markup]
+                attachments=[photo_attachment, markup]
             )
             return
         except Exception as e:
