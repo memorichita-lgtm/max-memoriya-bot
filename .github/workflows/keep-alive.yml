@@ -1,0 +1,13 @@
+name: Keep Render Service Awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'  # каждые 10 минут
+  workflow_dispatch:        # можно запустить вручную
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render service
+        run: curl -sS --max-time 60 "https://max-memoriya-bot.onrender.com/ping"
