@@ -359,6 +359,13 @@ def get_teachers_menu():
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     return builder.as_markup()
 
+def get_reviews_menu():
+    builder = InlineKeyboardBuilder()
+    for key, rev in reviews_data.items():
+        builder.row(CallbackButton(text=rev["title"], payload=key))
+    builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
+    return builder.as_markup()
+
 # ========== ОБРАБОТЧИКИ ==========
 @dp.bot_started()
 async def on_bot_started(event: BotStarted):
@@ -440,7 +447,8 @@ async def show_teacher(event: MessageCallback):
             with urllib.request.urlopen(req, timeout=10) as response:
                 image_bytes = response.read()
             
-            photo_attachment = InputMediaBuffer(buffer=image_bytes, filename="photo.jpg")
+            filename = teacher["photo"].split("/")[-1] or "photo.jpg"
+            photo_attachment = InputMediaBuffer(buffer=image_bytes, filename=filename)
             await event.message.answer(
                 text=teacher["text"],
                 parse_mode=ParseMode.HTML,
@@ -481,10 +489,22 @@ async def show_news(event: MessageCallback):
 @dp.message_callback(F.callback.payload == "menu_reviews")
 async def show_reviews(event: MessageCallback):
     await event.answer()
+    await event.message.answer(
+        text="⭐ <b>Отзывы родителей и учеников</b>\n\nВыберите курс, чтобы прочитать истории и результаты:",
+        parse_mode=ParseMode.HTML,
+        attachments=[get_reviews_menu()]
+    )
+
+@dp.message_callback(F.callback.payload.in_(set(reviews_data.keys())))
+async def show_course_reviews(event: MessageCallback):
+    await event.answer()
+    rev = reviews_data[event.callback.payload]
     builder = InlineKeyboardBuilder()
+    builder.row(CallbackButton(text="⬅️ К выбору курса", payload="menu_reviews"))
+    builder.row(CallbackButton(text="📞 Записаться", payload="menu_contacts"))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     await event.message.answer(
-        text=reviews_text,
+        text=rev["text"],
         parse_mode=ParseMode.HTML,
         attachments=[builder.as_markup()]
     )
