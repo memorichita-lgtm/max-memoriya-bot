@@ -151,9 +151,10 @@ courses = {
 
 # ========== ДАННЫЕ: ПЕДАГОГИ ==========
 teachers = {
-       "teacher_karymova": {
+           "teacher_karymova": {
         "title": "👩‍🏫 Карымова Анастасия Олеговна",
         "photo": "https://zabmemory.ru/d/photo_5867360763465371629_w.jpg",
+        "max_link": "https://max.ru/u/f9LHodD0cOKn7iNwvCsPVu1jHQlmFw3j_vDF6UeP5suiVoKVEFpm_UpXtL4",
         "text": (
             "👩‍🏫 <b>Карымова Анастасия Олеговна</b>\n\n"
             "<b>Ведущий методист центра</b>\n\n"
@@ -167,6 +168,7 @@ teachers = {
     "teacher_rupisova": {
         "title": "👩‍🏫 Руписова Ольга Алексеевна",
         "photo": "https://zabmemory.ru/d/photo_6016029793696026286_w.jpg",
+        "max_link": "https://max.ru/u/f9LHodD0cOLj2wdk50Nm6FfqFlpD8vgBM-332vyv3I7Mj4gsbuIhxDgjrW0",
         "text": (
             "👩‍🏫 <b>Руписова Ольга Алексеевна</b>\n\n"
             "<b>Педагог-психолог</b>\n\n"
@@ -437,6 +439,8 @@ async def show_teacher(event: MessageCallback):
     teacher = teachers[event.callback.payload]
     
     builder = InlineKeyboardBuilder()
+    if "max_link" in teacher and teacher["max_link"]:
+        builder.row(LinkButton(text="💬 Написать педагогу", url=teacher["max_link"]))
     builder.row(CallbackButton(text="⬅️ К педагогам", payload="menu_teachers"))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     markup = builder.as_markup()
