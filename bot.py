@@ -494,7 +494,14 @@ async def show_news(event: MessageCallback):
 async def show_reviews(event: MessageCallback):
     await event.answer()
     await event.message.answer(
-        text="⭐ <b>Отзывы родителей и учеников</b>\n\nВыберите курс, чтобы прочитать истории и результаты:",
+        text=(
+            "⭐ <b>Отзывы родителей и учеников</b>\n\n"
+            "💬 <i>«Научилась читать! К школе готовы!»</i>\n"
+            "💬 <i>«Дочь лучшая в классе! Что я могу ещё сказать...»</i>\n"
+            "💬 <i>«В школе учителя заметили хорошую динамику — по литературе теперь 4 и 5»</i>\n"
+            "💬 <i>«За диктанты стал получать высший балл»</i>\n\n"
+            "Выберите курс ниже, чтобы прочитать полные истории и результаты:"
+        ),
         parse_mode=ParseMode.HTML,
         attachments=[get_reviews_menu()]
     )
