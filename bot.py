@@ -504,8 +504,8 @@ async def show_course_reviews(event: MessageCallback):
     await event.answer()
     rev = reviews_data[event.callback.payload]
     builder = InlineKeyboardBuilder()
+    builder.row(LinkButton(text="💬 Записаться в MAX", url=MAX_LINK))
     builder.row(CallbackButton(text="⬅️ К выбору курса", payload="menu_reviews"))
-    builder.row(CallbackButton(text="📞 Записаться", payload="menu_contacts"))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     await event.message.answer(
         text=rev["text"],
