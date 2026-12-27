@@ -14,7 +14,7 @@ from maxapi.webhook.fastapi import FastAPIMaxWebhook
 bot = Bot(token=os.environ.get("MAX_BOT_TOKEN"))
 dp = Dispatcher()
 
-MAX_LINK = "https://max.ru/u/f9LHodD0cOKw8664HFnGV4E6rpKfUKHogcDZOR2d61_5GEmJ4kx-xsEp8_E"
+MAX_LINK = "https://max.ru/u/f9LHodD0cOLZojFq5YRfBMALKUVEwTlRNcxJj0oJEy3v7UyNIJK-fzF9wnk"
 SITE = "zabmemory.ru"
 PHONE = "+7-924-296-88-66"
 
@@ -415,8 +415,8 @@ async def show_course(event: MessageCallback):
     await event.answer()
     course = courses[event.callback.payload]
     builder = InlineKeyboardBuilder()
+    builder.row(LinkButton(text="💬 Записаться в MAX", url=ADMIN_MAX_LINK))
     builder.row(CallbackButton(text="⬅️ К курсам", payload="menu_courses"))
-    builder.row(CallbackButton(text="📞 Записаться", payload="menu_contacts"))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     await event.message.answer(
         text=course["text"],
