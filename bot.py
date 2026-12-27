@@ -415,7 +415,7 @@ async def show_course(event: MessageCallback):
     await event.answer()
     course = courses[event.callback.payload]
     builder = InlineKeyboardBuilder()
-    builder.row(LinkButton(text="💬 Записаться в MAX", url=ADMIN_MAX_LINK))
+    builder.row(LinkButton(text="💬 Записаться в MAX", url=url=MAX_LINK))
     builder.row(CallbackButton(text="⬅️ К курсам", payload="menu_courses"))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     await event.message.answer(
