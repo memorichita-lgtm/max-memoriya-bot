@@ -414,7 +414,7 @@ async def show_courses(event: MessageCallback):
         await event.message.answer(
             text=text,
             parse_mode=ParseMode.HTML,
-            attachments=[InputMedia("shema_kursov.jpg"), markup]
+            attachments=[InputMedia("shema_kursov.png"), markup]
         )
     except Exception as e:
         print(f"Ошибка отправки схемы курсов: {e}")
