@@ -242,11 +242,16 @@ about_text = (
 
 # ========== ДАННЫЕ: НОВОСТИ ==========
 news_text = (
-    "📰 <b>НОВОСТИ И АКЦИИ</b>\n\n"
-    "🔹 <b>16 января</b> — старт «Обучения чтению» (группы 11:30 и 12:30)\n"
-    "🔹 <b>16 января</b> — старт «Грамотности» 1 ступень (16:00) и 2 ступень (17:00)\n"
-    "🔹 <b>«Отличник»</b> — продолжается набор, присоединиться можно в любой момент\n\n"
-    "Следите за новостями — скоро будут новые анонсы!"
+    "🗓 <b>БЛИЖАЙШИЕ СТАРТЫ</b>\n\n"
+    "📖 <b>Обучение чтению:</b>\n"
+    "• <b>16 января</b> — ул. Бутина, 28 (группы СБ, ВС в 11:30 и 12:30)\n"
+    "• <b>23 января</b> — мкр. Северный (группы СБ, ВС в 11:30 и 12:30)\n\n"
+    "⚡ <b>Отличник:</b>\n"
+    "• <b>18 января</b> — старт новых групп\n\n"
+    "✍️ <b>Грамотность:</b>\n"
+    "• <b>16 января</b> — ул. Бутина, 28 (1 ступень в 17:00)\n"
+    "• <b>30 января</b> — мкр. Северный (1 ступень в 17:00а)\n\n"
+    "Количество мест в мини-группах ограничено — успевайте записаться!"
 )
 
 # ========== ДАННЫЕ: ОТЗЫВЫ ==========
@@ -350,7 +355,7 @@ def get_main_menu():
     builder.row(CallbackButton(text="📚 Курсы", payload="menu_courses"))
     builder.row(CallbackButton(text="👩‍🏫 Педагоги", payload="menu_teachers"))
     builder.row(CallbackButton(text="🏫 О центре", payload="menu_about"))
-    builder.row(CallbackButton(text="📰 Новости и акции", payload="menu_news"))
+    builder.row(CallbackButton(text="🗓 Ближайшие старты", payload="menu_news"))
     builder.row(CallbackButton(text="⭐ Отзывы", payload="menu_reviews"))
     builder.row(CallbackButton(text="📞 Контакты и запись", payload="menu_contacts"))
     return builder.as_markup()
@@ -505,6 +510,7 @@ async def show_about(event: MessageCallback):
 async def show_news(event: MessageCallback):
     await event.answer()
     builder = InlineKeyboardBuilder()
+    builder.row(LinkButton(text="💬 Записаться в MAX", url=MAX_LINK))
     builder.row(CallbackButton(text="🏠 Главное меню", payload="main_menu"))
     await event.message.answer(
         text=news_text,
