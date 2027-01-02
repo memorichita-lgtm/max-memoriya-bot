@@ -4,7 +4,7 @@ import urllib.request
 import uvicorn
 from fastapi import FastAPI
 from maxapi import Bot, Dispatcher, F
-from maxapi.types import MessageCreated, MessageCallback, Command, BotStarted, InputMediaBuffer
+from maxapi.types import MessageCreated, MessageCallback, Command, BotStarted, InputMedia, InputMediaBuffer
 from maxapi.types.attachments.buttons import CallbackButton, LinkButton
 from maxapi.utils.inline_keyboard import InlineKeyboardBuilder
 from maxapi.enums.parse_mode import ParseMode
