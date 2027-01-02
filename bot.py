@@ -404,11 +404,25 @@ async def back_to_main(event: MessageCallback):
 @dp.message_callback(F.callback.payload == "menu_courses")
 async def show_courses(event: MessageCallback):
     await event.answer()
-    await event.message.answer(
-        text="📚 <b>Наши курсы:</b>\n\nВыберите курс, чтобы узнать подробнее:",
-        parse_mode=ParseMode.HTML,
-        attachments=[get_courses_menu()]
+    markup = get_courses_menu()
+    text = (
+        "📚 <b>Наши курсы</b>\n\n"
+        "На схеме показана последовательность основных ступеней обучения (от 5,5 до 18 лет).\n"
+        "Выберите курс ниже, чтобы узнать подробнее:"
     )
+    try:
+        await event.message.answer(
+            text=text,
+            parse_mode=ParseMode.HTML,
+            attachments=[InputMedia("shema_kursov.jpg"), markup]
+        )
+    except Exception as e:
+        print(f"Ошибка отправки схемы курсов: {e}")
+        await event.message.answer(
+            text=text,
+            parse_mode=ParseMode.HTML,
+            attachments=[markup]
+        )
 
 @dp.message_callback(F.callback.payload.in_(set(courses.keys())))
 async def show_course(event: MessageCallback):
